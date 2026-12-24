@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An interactive Christmas love letter. Open a sealed envelope, light a parol, the Filipino star lantern, to reveal sweet messages, and finish with a shower of hearts. Deep blue night, handwritten paper letter, optional chime music.">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Kalam&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--night:#14213d;--paper:#f3ead7;--ink:#24201c;--red:#a8322a;--lamp:#ffc857;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--night:#0f3529;--paper:#f3ead7;--ink:#24201c;--red:#a8322a;--lamp:#ffc857;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 body{background:var(--night);color:var(--paper);font:1.05rem/1.7 "Young Serif",Georgia,serif;overflow-x:hidden}
@@ -26,9 +26,9 @@ button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
 .letter{font:1.3rem/2rem Kalam,cursive;color:var(--ink);padding:2rem 1.5rem;background:repeating-linear-gradient(var(--paper) 0 31px,#cfc3a8 31px 32px);rotate:.8deg}
 .letter p,.letter h2{margin-bottom:2rem;font:inherit}
 #parol{width:100%;max-width:380px;align-self:center}
-.piece{fill:#2b3a5c;stroke:var(--paper);stroke-width:1.2;cursor:pointer;transition:fill .5s}
+.piece{fill:#7d3f5e;stroke:var(--paper);stroke-width:1.2;cursor:pointer;transition:fill .5s}
 .piece.on{fill:var(--c)}
-#parol:has(.on){filter:drop-shadow(0 0 14px #ffc85766)}
+#parol:has(.on){filter:drop-shadow(0 0 14px #ff8fb888)}
 #note{min-height:5.5rem;font:1.4rem/1.5 Kalam,cursive;color:var(--lamp);text-align:center}
 .btn,#music{border:1px solid var(--paper);background:var(--red);color:var(--paper);border-radius:3px;padding:.6rem 1.2rem;align-self:flex-start}
 #music{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--night)}
@@ -47,54 +47,49 @@ figure img{max-height:55svh;object-fit:contain}
 .btn,#music{min-height:44px}
 body{padding-bottom:72px}
 dialog{max-height:88dvh;overflow:auto}
-#music{width:44px;height:44px;padding:0;border-radius:50%;right:6px}</style>
+#music{width:44px;height:44px;padding:0;border-radius:50%;right:6px}#note{display:none}#no{font-size:.7rem;padding:.3rem .5rem;border:1px solid var(--paper);background:var(--night);color:var(--paper);border-radius:3px;position:relative;z-index:8;touch-action:none}#her{transform-origin:100px 100px;animation:swirl 1.6s cubic-bezier(.2,.8,.3,1) both}@keyframes swirl{from{transform:rotate(-900deg) scale(0);opacity:0}to{transform:none;opacity:1}}#lights{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:30px;z-index:6;pointer-events:none;display:flex;justify-content:space-around;border-top:2px solid #06140f}
+#lights i{width:10px;height:15px;margin-top:3px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--b);box-shadow:0 0 12px 3px var(--b);animation:twinkle 1.8s ease-in-out infinite alternate}
+#lights i:nth-child(4n+1){--b:#ff8fb8}#lights i:nth-child(4n+2){--b:#ffd479}#lights i:nth-child(4n+3){--b:#ff5d73}#lights i:nth-child(4n){--b:#8fd6b4;animation-delay:.9s}
+@keyframes twinkle{to{opacity:.35}}
+#env,.letter{border-top:10px solid transparent;border-image:repeating-linear-gradient(45deg,#c23b4e 0 10px,#fff5ee 10px 20px) 10 0 0 0}
+#spot{position:fixed;inset:0;z-index:7;pointer-events:none;animation:spot 6s ease forwards}
+@keyframes spot{0%{opacity:0}8%{opacity:1}12%{opacity:.3}18%,80%{opacity:1}100%{opacity:0}}
+#hug.star{align-self:center;margin:auto;animation:pop .8s ease-in-out 6 alternate;box-shadow:0 0 30px 10px #ffd479aa}
+@keyframes pop{to{transform:scale(1.07)}}
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <button id="music" aria-pressed="false" aria-label="Play music">♪</button>
 
 <section>
   <h1>Merry Christmas,<br>baby.</h1>
-  <p>I could’ve just sent a text. I made you this instead.</p>
+  <p><em>(Press the letter.)</em></p>
   <button id="env" aria-label="Open your letter"><span>♥</span></button>
 </section>
 <div id="rest">
-<section id="us" hidden><figure id="pic" hidden><img id="img" alt="Us"><figcaption id="cap"></figcaption></figure><h2 id="days" hidden></h2></section>
 <section id="s2">
   <div class="letter">
-    <h2 id="to">Baby,</h2>
-    <p>I tried to write something perfect and kept deleting it, so here’s the simple version.</p>
-    <p>You’re my favorite person to tell things to. The good news, the bad day, the random thought at 1 a.m. I want all of it to reach you first.</p>
-    <p>Merry Christmas. I’m really glad it’s you.</p>
-    <p id="from">Yours, always</p>
+    <h2 id="to">My Dearest Byang,</h2>
+    <p style="font-size:.7em;opacity:.7;line-height:1.4"><em>(tried making this ai slop to make my greeting extra special lol.)</em></p>
+    <p>Merry Christmas, my dearest baby!🎄❤️ No matter how far apart we are, you’ll always be my favorite part of every day. I love you, always.</p>
+    <p id="from">Yours, Yanix</p>
   </div>
 </section>
 <section>
   <h2>I hung a parol for you.</h2>
-  <svg id="parol" viewBox="0 0 200 250" role="group" aria-label="Star lantern"></svg>
-  <p id="note" aria-live="polite">Tap each dark piece to light it.</p>
+  <p><em>(Press the dark spots sa parol.)</em></p>
+  <svg id="parol" viewBox="0 -50 200 300" role="group" aria-label="Star lantern"></svg>
+  <p id="note" aria-live="polite"></p>
 </section>
 <section id="end" hidden>
-  <h2>There. Now it’s Christmas.</h2>
-  <p>Seven lights, and I still have more to tell you. The rest I’ll say in person.</p>
-  <button class="btn" id="hug">Send me a hug</button>
+  <h2>I hope this made my greeting a little special, baby.</h2>
+  <p id="ask"><em>(Press your answer.)</em></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" id="hug">yes it did baby &lt;3!!! you’re so pogi i love you so much!!!</button><button id="no" type="button">nah it didn’t screw u</button></div>
   <p id="hugged" aria-live="polite"></p>
-  <div class="letter" id="giftbox" hidden><p id="gift"></p></div>
 </section>
 </div>
-<dialog id="ed" aria-label="Make it yours"><form method="dialog">
-<h2>Make it yours</h2>
-<label>Their name or nickname<input name="to" maxlength="40"></label>
-<label>Your name<input name="from" maxlength="40"></label>
-<label>Your letter (blank line between paragraphs)<textarea name="letter" rows="6" maxlength="3000"></textarea></label>
-<label>Seven things you love, one per line<textarea name="reasons" rows="7" maxlength="1500"></textarea></label>
-<label>The day you became a couple<input type="date" name="since"></label>
-<label>A photo of you two<input type="file" name="photo" accept="image/*"></label>
-<label>Photo caption<input name="cap" maxlength="80"></label>
-<label>A gift or promise, shown at the very end<input name="gift" maxlength="200" placeholder="One date, anywhere you pick"></label>
-<p id="msg" role="status"></p>
-<button class="btn" type="button" id="save" disabled>Save card</button> <button class="btn">Close</button>
-</form></dialog>
 <script>
 // Personalize here
 const HER_OR_HIS_NAME = "";   // e.g. "Mia"
@@ -117,8 +112,10 @@ const cv = $("c"), x = cv.getContext("2d");
 let W, H, hearts = [];
 const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
 size(); addEventListener("resize", size);
+const snow = Array.from({length:60}, () => [Math.random(), Math.random(), Math.random()*2+1]);
 function frame(){
-  x.clearRect(0,0,W,H);
+  x.clearRect(0,0,W,H); x.fillStyle = "#ffffffb0";
+  for (const f of snow){ f[1] = (f[1] + f[2]*.0006) % 1; x.beginPath(); x.arc(f[0]*W, f[1]*H, f[2], 0, 7); x.fill(); }
   for (const h of hearts){ h.x += h.vx; h.y += h.vy; h.vy += .12; h.vx *= .99; x.fillStyle = h.c; x.fillRect(h.x, h.y, h.s/2, h.s/3); }
   hearts = hearts.filter(h => h.y < H+40);
   requestAnimationFrame(frame);
@@ -126,7 +123,7 @@ function frame(){
 requestAnimationFrame(frame);
 function burst(n){
   if (calm) return;
-  for (let i=0;i<n;i++) hearts.push({x:W/2, y:H*.65, vx:Math.random()*10-5, vy:-Math.random()*9-2, s:Math.random()*22+12, c:["#ffc857","#f3ead7","#a8322a","#3f8f74"][i%4]});
+  for (let i=0;i<n;i++) hearts.push({x:W/2, y:H*.65, vx:Math.random()*10-5, vy:-Math.random()*9-2, s:Math.random()*22+12, c:["#ff8fb8","#fff5ee","#ffd479","#8fd6b4"][i%4]});
 }
 
 $("env").onclick = () => {
@@ -137,32 +134,78 @@ $("env").onclick = () => {
 const NS = "http://www.w3.org/2000/svg", svg = $("parol");
 function add(tag, attrs){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
 const at = (deg, r) => [100 + r*Math.sin(deg*Math.PI/180), 100 - r*Math.cos(deg*Math.PI/180)].join(",");
-add("circle", {cx:100, cy:100, r:62, fill:"none", stroke:"#ffc857", "stroke-width":3});
+// Pine branch, string and bow that the parol hangs from
+add("path", {d:"M6 -36 Q100 -48 194 -34", fill:"none", stroke:"#8a5a3b", "stroke-width":7, "stroke-linecap":"round"});
+for (let n = 14; n < 190; n += 9) add("path", {d:`M${n} -40 l-7 -9 M${n} -40 l-5 11`, stroke:"#4fa877", "stroke-width":2, "stroke-linecap":"round"});
+add("line", {x1:100, y1:-41, x2:100, y2:5, stroke:"#f3ead7", "stroke-width":1.6});
+add("path", {d:"M100 -40 l-15 -8 v16z M100 -40 l15 -8 v16z", fill:"#ff8fb8"});
+add("circle", {cx:100, cy:-40, r:3.5, fill:"#ffd479"});
+add("circle", {cx:100, cy:100, r:62, fill:"none", stroke:"#ffa6c9", "stroke-width":3});
 const shapes = [0,72,144,216,288].map(d => ["polygon", {points:[at(d,96), at(d+36,38), at(d,18), at(d-36,38)].join(" ")}]);
 for (const cx of [58,142]) shapes.push(["path", {d:`M${cx} 170 l14 22 -5 50 -9 -12 -9 12 -5 -50z`}]);
-const colors = ["#e8a838","#c8473d","#3f8f74","#d9713c","#b84a6b","#c8473d","#3f8f74"];
+const colors = ["#ff8fb8","#f45d96","#ffb3cf","#e8468a","#ff77a9","#ffd479","#ffd479"];
 let lit = 0;
 shapes.forEach(([tag, attrs], i) => {
   const el = add(tag, {...attrs, class:"piece", tabindex:0, role:"button", "aria-label":"Light "+(i+1), style:"--c:"+colors[i]});
   el.onclick = () => {
     $("note").textContent = REASONS[i];
     if (el.classList.contains("on")) return;
-    el.classList.add("on"); chime(880 + i*90, 0, .5);
-    if (++lit === shapes.length){ $("end").hidden = false; burst(90); }
+    el.classList.add("on"); jingle(i);
+    if (++lit === shapes.length){ $("end").hidden = false; burst(90); revealPhoto(); }
   };
   el.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); el.onclick(); } };
 });
-$("hug").onclick = () => { burst(140); $("hugged").textContent = "Got it. You still owe me a real one."; };
+// Her photo swirls into the middle of the parol
+const PHOTO = "her.jpg";
+const preload = new Image(); preload.src = PHOTO;
+function revealPhoto(){
+  if (!preload.naturalWidth) return;
+  const g = add("g", {id:"her"});
+  g.innerHTML = '<clipPath id="round"><circle cx="100" cy="100" r="48"/></clipPath><image x="52" y="52" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#round)"/><circle cx="100" cy="100" r="48" fill="none" stroke="#ffc857" stroke-width="3"/>';
+  g.querySelector("image").setAttribute("href", PHOTO);
+}
+// Dim everything except the winning answer
+function spotlight(){
+  const b = $("hug"); b.classList.add("star");
+  const r = b.getBoundingClientRect(), o = document.createElement("div");
+  o.id = "spot";
+  o.style.background = `radial-gradient(ellipse ${r.width*.8}px ${Math.max(r.height*2,110)}px at ${r.left+r.width/2}px ${r.top+r.height/2}px, #fff3c455 0, #fff3c422 60%, #000d 100%)`;
+  document.body.appendChild(o);
+  setTimeout(() => o.remove(), 6000);
+  addEventListener("touchmove", () => o.remove(), {once:true});
+}
+// The "no" button jumps away whenever it is pressed
+let dx = 0, dy = 0;
+function dodge(e){
+  e.preventDefault();
+  const b = $("no"), r = b.getBoundingClientRect(), y = $("hug").getBoundingClientRect();
+  let nx, ny, tries = 0;
+  do {
+    nx = 8 + Math.random() * (document.documentElement.clientWidth - r.width - 16);
+    ny = 8 + Math.random() * (innerHeight - r.height - 16);
+  } while (++tries < 30 && (Math.hypot(nx - r.left, ny - r.top) < 90 || (nx < y.right + 10 && nx + r.width > y.left - 10 && ny < y.bottom + 10 && ny + r.height > y.top - 10)));
+  dx += nx - r.left; dy += ny - r.top;
+  b.style.translate = dx + "px " + dy + "px";
+}
+$("no").addEventListener("pointerdown", dodge);
+$("no").addEventListener("click", e => { if (e.detail === 0) dodge(e); });
+$("hug").onclick = () => { burst(140); $("hug").textContent = "u owe me a bj <3"; $("no").hidden = true; $("ask").hidden = true; spotlight(); };
 
+// Soft music-box note, climbing one step with each piece
+function jingle(i){
+  const f = [523, 587, 659, 784, 880, 1047, 1175][i];
+  chime(f, 0, 1.4, "sine", .2);
+  chime(f*2, .01, .7, "sine", .05);
+}
 // Music box: "We Wish You a Merry Christmas" (traditional)
 let ac, timer, on = false;
-function chime(f, when, len){
+function chime(f, when, len, type = "triangle", vol = .12){
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     ac.resume();
     const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when;
-    o.type = "triangle"; o.frequency.value = f;
-    g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+len);
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+len);
     o.connect(g).connect(ac.destination); o.start(t); o.stop(t+len);
   } catch (e) {}
 }
@@ -183,54 +226,6 @@ function play(state){
   if (on) loop(); else if (ac){ ac.close(); ac = null; }
 }
 $("music").onclick = () => play(!on);
-
-// Personal details, saved by the owner and read by whoever opens the card
-let doc = null, data = {};
-const f = document.querySelector("#ed form");
-function show(d){
-  if (d.to) $("to").textContent = d.to + ",";
-  if (d.from) $("from").textContent = "Yours, " + d.from;
-  if (d.letter){
-    const box = $("to").parentNode;
-    box.querySelectorAll("p:not(#from)").forEach(e => e.remove());
-    d.letter.split(/\n\s*\n/).forEach(t => { const e = document.createElement("p"); e.textContent = t; box.insertBefore(e, $("from")); });
-  }
-  (d.reasons || "").split("\n").filter(t => t.trim()).slice(0,7).forEach((t,i) => REASONS[i] = t);
-  const n = d.since ? Math.floor((Date.now() - new Date(d.since + "T00:00")) / 864e5) : 0;
-  if (n > 0){ $("days").textContent = n.toLocaleString() + " days of us, and counting."; $("days").hidden = false; }
-  if (d.photo && d.photo.startsWith("data:image/")){ $("img").src = d.photo; $("cap").textContent = d.cap || ""; $("pic").hidden = false; }
-  $("us").hidden = !(n > 0 || d.photo);
-  if (d.gift){ $("gift").textContent = "Your present: " + d.gift; $("giftbox").hidden = false; }
-}
-(async () => {
-  try {
-    const db = window.claude && await claude.use("db");
-    if (!db) throw 0;
-    doc = db.doc("card/main");
-    const snap = await doc.get();
-    if (snap.exists){ data = {...snap.data()}; show(data); }
-    for (const k of ["to","from","letter","reasons","since","cap","gift"]) f.elements[k].value = data[k] || "";
-    $("save").disabled = false;
-  } catch (e) { $("msg").textContent = "Saving isn’t available in this view. Open the card while signed in to Claude, then reload."; }
-})();
-// Tap the big greeting five times to edit
-let taps = 0;
-document.querySelector("h1").onclick = () => { if (++taps >= 5){ taps = 0; $("ed").showModal(); } };
-if (location.hash === "#edit") $("ed").showModal();
-f.elements.photo.onchange = async e => {
-  try {
-    const bmp = await createImageBitmap(e.target.files[0]), k = Math.min(1, 480 / Math.max(bmp.width, bmp.height));
-    const c = document.createElement("canvas"); c.width = bmp.width*k; c.height = bmp.height*k;
-    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-    data.photo = c.toDataURL("image/jpeg", .7); $("msg").textContent = "Photo ready. Press Save card.";
-  } catch (err) { $("msg").textContent = "That photo couldn’t be read. Try a JPG or PNG."; }
-};
-$("save").onclick = async () => {
-  for (const k of ["to","from","letter","reasons","since","cap","gift"]) data[k] = f.elements[k].value.trim();
-  $("msg").textContent = "Saving…";
-  try { await doc.set({...data}); show(data); $("msg").textContent = "Saved. Close this and look through your card."; }
-  catch (e) { $("msg").textContent = "Couldn’t save. Only the card’s owner can edit it."; }
-};
 </script>
 </body>
 </html>
